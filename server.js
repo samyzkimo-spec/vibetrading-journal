@@ -2,10 +2,27 @@ const express = require('express');
 const fetch = require('node-fetch');
 const crypto = require('crypto');
 const path = require('path');
+const fs = require('fs');
 
 const app = express();
 app.use(express.json());
-app.use(express.static(path.join(__dirname, 'public')));
+
+// Serve from /public if it exists, otherwise from root
+const publicDir = fs.existsSync(path.join(__dirname, 'public'))
+  ? path.join(__dirname, 'public')
+  : __dirname;
+
+app.use(express.static(publicDir));
+
+// Fallback: always serve index.html for GET /
+app.get('/', (req, res) => {
+  const indexPath = path.join(publicDir, 'index.html');
+  if (fs.existsSync(indexPath)) {
+    res.sendFile(indexPath);
+  } else {
+    res.status(404).send('index.html not found. Check your file structure.');
+  }
+});
 
 const BINANCE_BASE = 'https://fapi.binance.com';
 
