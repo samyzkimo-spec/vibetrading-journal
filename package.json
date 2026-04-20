@@ -1,0 +1,18 @@
+{
+  "name": "vibe-trading-journal",
+  "version": "1.0.0",
+  "description": "Vibe Trading Journal - Binance Futures auto-journal",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "node-fetch": "^2.7.0",
+    "crypto": "^1.0.1"
+  },
+  "engines": {
+    "node": ">=16"
+  }
+}
